@@ -1,0 +1,38 @@
+@Podcast_HostAddress = http://localhost:5188
+
+# GET {{Podcast_HostAddress}}
+# Accept: application/json
+
+###
+GET {{Podcast_HostAddress}}/api/Podcast
+Accept: application/json
+
+###
+GET {{Podcast_HostAddress}}/api/Podcast/2
+Accept: application/json
+
+###
+POST {{Podcast_HostAddress}}/api/Podcast/
+Content-Type : application/json
+
+{
+    "id": 2,
+    "title": "Tech Bytes",
+    "hostName": "Sivasankari",
+    "duration": 30
+  }
+
+###
+
+PUT {{Podcast_HostAddress}}/api/Podcast/4
+Content-Type : application/json
+{
+    "id": 4,
+    "title": "Tech Bytes",
+    "hostName": "Meenakshi",
+    "duration": 30
+  }
+
+###
+DELETE {{Podcast_HostAddress}}/api/Podcast/4
+Content-Type : application/json
