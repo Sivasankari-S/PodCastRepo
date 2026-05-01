@@ -10,6 +10,6 @@ namespace Podcast.Data
         }
 
         public DbSet<PodcastModal> Podcast {  get; set; }
-        
+        public DbSet<EpisodeModal> Episodes { get; set; }
     }
 }

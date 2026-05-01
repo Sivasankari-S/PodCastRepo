@@ -38,6 +38,10 @@ namespace Podcast
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+            app.MapOpenApi();
+            app.MapScalarApiReference();
+            app.UseSwagger();
+            app.UseSwaggerUI();
 
             app.UseHttpsRedirection();
 

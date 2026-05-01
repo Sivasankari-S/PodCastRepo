@@ -9,5 +9,7 @@
 
         public int Duration { get; set; }
 
+        public ICollection<EpisodeModal> Episodes { get; set; } = new List<EpisodeModal>();
+
     }
 }

@@ -1,4 +1,5 @@
-﻿using Podcast.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using Podcast.Data;
 using Podcast.Modals;
 using Podcast.Repository.IRepository;
 

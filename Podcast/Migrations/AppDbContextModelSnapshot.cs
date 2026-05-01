@@ -21,6 +21,31 @@ namespace Podcast.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Podcast.Modals.EpisodeModal", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Duration")
+                        .HasColumnType("int");
+
+                    b.Property<string>("EpisodeTitle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PodcastId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PodcastId");
+
+                    b.ToTable("Episodes");
+                });
+
             modelBuilder.Entity("Podcast.Modals.PodcastModal", b =>
                 {
                     b.Property<int>("Id")
@@ -43,6 +68,22 @@ namespace Podcast.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Podcast");
+                });
+
+            modelBuilder.Entity("Podcast.Modals.EpisodeModal", b =>
+                {
+                    b.HasOne("Podcast.Modals.PodcastModal", "Podcast")
+                        .WithMany("Episodes")
+                        .HasForeignKey("PodcastId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Podcast");
+                });
+
+            modelBuilder.Entity("Podcast.Modals.PodcastModal", b =>
+                {
+                    b.Navigation("Episodes");
                 });
 #pragma warning restore 612, 618
         }

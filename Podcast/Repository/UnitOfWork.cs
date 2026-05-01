@@ -8,20 +8,22 @@ namespace Podcast.Repository
     {
         private readonly AppDbContext _context;
         public IPodcastRepository Podcast {  get; }
+        public IEpisodeRepository Episode { get; }
 
         public UnitOfWork(AppDbContext context)
         {
             _context = context;
             Podcast = new PodcastRepository(context);
+            Episode = new EpisodeRepository(context);
         }
         public void Dispose()
         {
             
         }
 
-        public Task<int> SaveChangesAsync()
+        public async Task<int> SaveChangesAsync()
         {
-            throw new NotImplementedException();
+            return await _context.SaveChangesAsync();
         }
     }
 }
